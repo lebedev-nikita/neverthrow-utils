@@ -5,7 +5,7 @@ import { erro } from "./erro.js";
 export function parseJson(source: string) {
   return safeTry(function* () {
     try {
-      return ok(JSON.parse(source));
+      return ok(JSON.parse(source) as unknown);
     } catch (error) {
       return erro({ type: "invalid json", source });
     }
