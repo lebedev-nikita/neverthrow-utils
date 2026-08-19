@@ -1,10 +1,23 @@
 {
   "name": "@lebedevna/neverthrow-utils",
   "version": "0.1.0",
-  "description": "",
-  "keywords": [],
+  "description": "Small utilities for working with neverthrow results.",
+  "keywords": [
+    "neverthrow",
+    "result",
+    "typescript",
+    "zod"
+  ],
   "license": "ISC",
   "author": "",
+  "homepage": "https://github.com/lebedev-nikita/neverthrow-utils#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lebedev-nikita/neverthrow-utils.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lebedev-nikita/neverthrow-utils/issues"
+  },
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
