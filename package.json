@@ -1,6 +1,6 @@
 {
   "name": "@lebedevna/neverthrow-utils",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Small utilities for working with neverthrow results.",
   "keywords": [
     "neverthrow",
@@ -8,16 +8,19 @@
     "typescript",
     "zod"
   ],
+  "homepage": "https://github.com/lebedev-nikita/neverthrow-utils#readme",
+  "bugs": {
+    "url": "https://github.com/lebedev-nikita/neverthrow-utils/issues"
+  },
   "license": "ISC",
   "author": "",
-  "homepage": "https://github.com/lebedev-nikita/neverthrow-utils#readme",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/lebedev-nikita/neverthrow-utils.git"
   },
-  "bugs": {
-    "url": "https://github.com/lebedev-nikita/neverthrow-utils/issues"
-  },
+  "files": [
+    "dist"
+  ],
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -27,9 +30,9 @@
       "import": "./dist/index.js"
     }
   },
-  "files": [
-    "dist"
-  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "tsc",
     "typecheck": "tsc --noEmit",
@@ -44,9 +47,6 @@
   },
   "peerDependencies": {
     "zod": "^4.4.3"
-  },
-  "publishConfig": {
-    "access": "public"
   },
   "packageManager": "pnpm@11.17.0"
 }

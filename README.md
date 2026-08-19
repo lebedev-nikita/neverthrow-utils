@@ -59,6 +59,34 @@ result.match(
 );
 ```
 
+### Fetch without rejected promises
+
+`safeFetch` returns a `ResultAsync`. The text body of a successful 2xx response is an `Ok`;
+non-2xx responses and transport failures are `Err`s.
+
+```ts
+import { safeFetch } from "@lebedevna/neverthrow-utils";
+
+const result = await safeFetch("https://api.example.com/posts/42");
+
+result.match(
+  (text) => console.log(text),
+  (error) => {
+    if (error.type === "http error") {
+      console.error(error.status, error.headers.get("content-type"), error.text);
+      return;
+    }
+
+    console.error(error.isAbort ? "request aborted" : error.cause);
+  },
+);
+```
+
+An HTTP error exposes `status`,
+`statusText`, `headers`, `url`, and `redirected` directly. Its body is read
+once and stored in `text`; if that read fails, `bodyError` contains the reason. Redirect handling is
+the native `fetch` behavior and can be configured with `RequestInit.redirect`.
+
 ### Validate values with Zod
 
 ```ts
