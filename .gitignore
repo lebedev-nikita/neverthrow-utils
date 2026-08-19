@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+.pnpm-store
+
+# Build output
+dist/
+
+# TypeScript build info
+*.tsbuildinfo
+
+# Logs
+*.log
+pnpm-debug.log*
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# OS files
+.DS_Store
