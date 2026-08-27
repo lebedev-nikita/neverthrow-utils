@@ -9,7 +9,7 @@ export type ValidationError = {
   stack: string;
 };
 
-export function validate<T>(schema: ZodType<T>, value: unknown) {
+export function validate<T>(value: unknown, schema: ZodType<T>) {
   return safeTry(function* () {
     const res = schema.safeParse(value);
 

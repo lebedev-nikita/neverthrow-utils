@@ -54,10 +54,12 @@ import { parseJson } from "@lebedevna/neverthrow-utils";
 const result = parseJson('{"enabled":true}');
 
 result.match(
-  (value) => console.log(value.enabled),
+  (value) => console.log(value),
   (error) => console.error(error.type), // "invalid json"
 );
 ```
+
+`parseJson` returns `unknown`; validate the parsed value before reading fields from it.
 
 ### Fetch without rejected promises
 
@@ -93,13 +95,34 @@ the native `fetch` behavior and can be configured with `RequestInit.redirect`.
 import { z } from "zod";
 import { validate } from "@lebedevna/neverthrow-utils";
 
-const user = z.object({ id: z.string(), email: z.email() });
-const result = validate(user, { id: "u_1", email: "hello@example.com" });
+const userSchema = z.object({ id: z.string(), email: z.email() });
+const result = validate({ id: "u_1", email: "hello@example.com" }, userSchema);
 
 result.match(
   (value) => console.log(value.email),
   (error) => console.error(error.type), // "validation error"
 );
+```
+
+## Agent Skill
+
+This package ships the `typed-error-flows` Agent Skill for
+[TanStack Intent](https://tanstack.com/intent/latest). Allow the package in your project's
+`package.json`:
+
+```json
+{
+  "intent": {
+    "skills": ["@lebedevna/neverthrow-utils"]
+  }
+}
+```
+
+Then discover or load the installed skill:
+
+```sh
+pnpm dlx @tanstack/intent@latest list
+pnpm dlx @tanstack/intent@latest load @lebedevna/neverthrow-utils#typed-error-flows
 ```
 
 ## Links

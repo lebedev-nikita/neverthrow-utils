@@ -1,10 +1,11 @@
 {
   "name": "@lebedevna/neverthrow-utils",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Small utilities for working with neverthrow results.",
   "keywords": [
     "neverthrow",
     "result",
+    "tanstack-intent",
     "typescript",
     "zod"
   ],
@@ -19,7 +20,9 @@
     "url": "git+https://github.com/lebedev-nikita/neverthrow-utils.git"
   },
   "files": [
-    "dist"
+    "dist",
+    "skills",
+    "!skills/_artifacts"
   ],
   "type": "module",
   "main": "./dist/index.js",
@@ -36,13 +39,16 @@
   "scripts": {
     "build": "tsc",
     "typecheck": "tsc --noEmit",
-    "test": "pnpm run typecheck",
-    "prepack": "pnpm run build"
+    "skills:validate": "intent validate --check",
+    "skills:stale": "intent stale",
+    "test": "pnpm run typecheck && pnpm run skills:validate",
+    "prepack": "pnpm run test && pnpm run build"
   },
   "dependencies": {
     "neverthrow": "^8.2.0"
   },
   "devDependencies": {
+    "@tanstack/intent": "^0.3.7",
     "typescript": "^7.0.2"
   },
   "peerDependencies": {
